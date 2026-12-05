@@ -1,0 +1,21 @@
+{
+  "tag_name": "hny-v3.0.78",
+  "name": "HNY CLI hny-v3.0.78",
+  "body": "Binário global do **HNY CLI v3.0.78** (Windows x64).\n\n### Correções nesta versão\n- **Correção do erro `GitHub Releases respondeu HTTP 403`:** `/update`, checagem inicial e instaladores agora consultam o manifesto estático no GitHub Pages (`latest.json`, sem limite de 60 req/h por IP) e usam redirect web do GitHub como fallback antes da API.\n- **Download mais rápido no PowerShell:** desabilitada a barra de progresso bloqueante do `Invoke-WebRequest` em `install.ps1`.\n- Inclui todas as correções da `v3.0.77` (`MistakeTracker` / `CLI_DEFAULT_MAX_CONSECUTIVE_MISTAKES = 8` / prompt interativo / `curl.exe` nativo no PowerShell).\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.78",
+  "published_at": "2026-12-05T22:26:54Z",
+  "assets": [
+    {
+      "name": "hny-windows-x64.exe",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.78/hny-windows-x64.exe",
+      "size": 145416704,
+      "updated_at": "2026-12-05T22:26:54Z"
+    },
+    {
+      "name": "checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.78/checksums.txt",
+      "size": 86,
+      "updated_at": "2026-12-05T22:26:54Z"
+    }
+  ]
+}

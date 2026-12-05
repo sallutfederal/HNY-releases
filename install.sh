@@ -118,11 +118,26 @@ if [ -n "$LOCAL_BINARY" ]; then
 else
   if [ "$REQUESTED_VERSION" = "latest" ]; then
     echo "-> Consultando ultima release em $REPO..."
-    RELEASE_JSON="$(curl -fsSL -H "User-Agent: HNY-Installer" "https://api.github.com/repos/$REPO/releases/latest")" || {
-      echo "Erro: nenhuma release publicada encontrada em https://github.com/$REPO/releases." >&2
-      exit 1
-    }
-    TAG="$(printf '%s' "$RELEASE_JSON" | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+    TAG=""
+    if [ "$REPO" = "sallutfederal/HNY-releases" ]; then
+      MANIFEST_JSON="$(curl -fsSL -H "User-Agent: HNY-Installer" -H "Cache-Control: no-cache" "https://sallutfederal.github.io/HNY-releases/latest.json" 2>/dev/null || true)"
+      if [ -n "$MANIFEST_JSON" ]; then
+        TAG="$(printf '%s' "$MANIFEST_JSON" | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+      fi
+    fi
+    if [ -z "$TAG" ]; then
+      RESOLVED_URL="$(curl -fsSL -o /dev/null -w '%{url_effective}' -H "User-Agent: HNY-Installer" "https://github.com/$REPO/releases/latest" 2>/dev/null || true)"
+      case "$RESOLVED_URL" in
+        */releases/tag/*) TAG="${RESOLVED_URL##*/releases/tag/}" ;;
+      esac
+    fi
+    if [ -z "$TAG" ]; then
+      RELEASE_JSON="$(curl -fsSL -H "User-Agent: HNY-Installer" "https://api.github.com/repos/$REPO/releases/latest")" || {
+        echo "Erro: nenhuma release publicada encontrada em https://github.com/$REPO/releases." >&2
+        exit 1
+      }
+      TAG="$(printf '%s' "$RELEASE_JSON" | sed -n 's/.*"tag_name":[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
+    fi
   else
     TAG="$REQUESTED_VERSION"
     case "$TAG" in

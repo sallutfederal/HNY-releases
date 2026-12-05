@@ -2,6 +2,7 @@
 # Usage: irm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -134,21 +135,50 @@ try {
         $checksumsUrl = $null
 
         if ($RequestedVersion -eq "latest") {
-            $releaseApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
-            Write-Host "-> Consultando ultima release em $Repo..." -ForegroundColor Cyan
-            try {
-                $release = Invoke-RestMethod -Uri $releaseApiUrl -Headers $headers
-            } catch {
-                throw "Nao foi possivel encontrar uma release publicada em https://github.com/$Repo/releases. Publique a primeira release (workflow HNY CLI Release) antes de rodar o instalador."
+            $release = $null
+            if ($Repo -eq "sallutfederal/HNY-releases") {
+                $manifestUrl = "https://sallutfederal.github.io/HNY-releases/latest.json"
+                Write-Host "-> Consultando ultima release em $manifestUrl..." -ForegroundColor Cyan
+                try {
+                    $release = Invoke-RestMethod -Uri $manifestUrl -Headers ($headers + @{ "Cache-Control" = "no-cache" })
+                } catch {
+                    $release = $null
+                }
             }
-            $releaseTag = $release.tag_name
-            $matchedAsset = $release.assets | Where-Object { $_.name -eq $assetName } | Select-Object -First 1
-            if ($matchedAsset) {
-                $assetUrl = $matchedAsset.browser_download_url
-            }
-            $matchedChecksums = $release.assets | Where-Object { $_.name -eq "checksums.txt" } | Select-Object -First 1
-            if ($matchedChecksums) {
-                $checksumsUrl = $matchedChecksums.browser_download_url
+
+            if ($release -and $release.tag_name) {
+                $releaseTag = $release.tag_name
+                $matchedAsset = $release.assets | Where-Object { $_.name -eq $assetName } | Select-Object -First 1
+                if ($matchedAsset) {
+                    $assetUrl = $matchedAsset.browser_download_url
+                }
+                $matchedChecksums = $release.assets | Where-Object { $_.name -eq "checksums.txt" } | Select-Object -First 1
+                if ($matchedChecksums) {
+                    $checksumsUrl = $matchedChecksums.browser_download_url
+                }
+            } else {
+                Write-Host "-> Consultando ultima release em $Repo..." -ForegroundColor Cyan
+                try {
+                    $webLatest = Invoke-WebRequest -Uri "https://github.com/$Repo/releases/latest" -Headers $headers -UseBasicParsing
+                    $resolvedUri = $webLatest.BaseResponse.ResponseUri.AbsoluteUri
+                    if ($resolvedUri -match "/releases/tag/([^/?#]+)") {
+                        $releaseTag = $Matches[1]
+                    }
+                } catch {
+                    $releaseTag = $null
+                }
+
+                if (-not $releaseTag -or $releaseTag -eq "latest") {
+                    $releaseApiUrl = "https://api.github.com/repos/$Repo/releases/latest"
+                    try {
+                        $release = Invoke-RestMethod -Uri $releaseApiUrl -Headers $headers
+                        $releaseTag = $release.tag_name
+                    } catch {
+                        throw "Nao foi possivel encontrar uma release publicada em https://github.com/$Repo/releases."
+                    }
+                }
+                $assetUrl = "https://github.com/$Repo/releases/download/$releaseTag/$assetName"
+                $checksumsUrl = "https://github.com/$Repo/releases/download/$releaseTag/checksums.txt"
             }
         } else {
             if (-not $releaseTag.StartsWith("hny-v")) {
