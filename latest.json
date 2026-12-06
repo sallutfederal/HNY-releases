@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.86",
-  "name": "HNY CLI hny-v3.0.86",
-  "body": "## HNY CLI v3.0.86\n\n- Enabled automatic approval fallbacks across CLI and SDK runtime tool approval flows when interactive or desktop IPC prompts are unavailable\n- Enabled `apply_patch` and `editor` presets and removed `.clineignore`, plan-mode command guard, and local runtime `beforeToolHook` restrictions\n",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.86",
-  "published_at": "2026-12-06T18:35:21Z",
+  "tag_name": "hny-v3.0.87",
+  "name": "HNY CLI hny-v3.0.87",
+  "body": "Bin\u00e1rio global do **HNY CLI v3.0.87** (Windows x64).\n\n### Novidades nesta vers\u00e3o\n- **Subagentes conectados a todas as a\u00e7\u00f5es:** `spawn_agent`, subagentes configurados (`subagent_*`) e times (`team_*`) agora recebem `rt_*`, `obs_*`, `memory_*`, `self_state_*`, `cognitive_*`, `graph_*`, servidores MCP, roteamento de ferramentas por modelo e controlador de execu\u00e7\u00e3o.\n- **Modo `--yolo` habilitado para subagentes/teams:** `enableSpawnAgent` e `enableAgentTeams` agora permanecem ativos tamb\u00e9m em `--yolo`.\n- **Corre\u00e7\u00e3o de ciclo de vida e TUI:** eventos `done` e `iteration_*` de subagentes n\u00e3o encerram mais prematuramente o turno principal na UI, mantendo exibi\u00e7\u00e3o ao vivo de ferramentas e consumo de tokens; hooks `beforeRun`/`afterRun` n\u00e3o interferem mais no estado do agente pai.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.87",
+  "published_at": "2026-12-06T19:03:10Z",
   "assets": [
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.86/hny-windows-x64.exe",
-      "size": 145451520,
-      "updated_at": "2026-12-06T18:35:21Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.87/hny-windows-x64.exe",
+      "size": 145458688,
+      "updated_at": "2026-12-06T19:03:10Z"
     },
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.86/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.87/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-06T18:35:21Z"
+      "updated_at": "2026-12-06T19:03:10Z"
     }
   ],
-  "version": "3.0.86"
+  "version": "3.0.87"
 }
