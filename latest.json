@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.84",
-  "name": "HNY CLI hny-v3.0.84",
-  "body": "Binário global do **HNY CLI v3.0.84** (Windows x64).\n\n### Correções nesta versão\n- **Proteção contra erro JWT/JWS/JWE na NVIDIA (`Invalid unsecured/JWS/JWE header`):** limpa automaticamente aspas, `NVIDIA_API_KEY=` e prefixos `Bearer ` em API Keys, valida chaves `nvapi-...` já no modal `/provider` (impedindo salvar URLs ou nomes de modelo por engano) e exibe mensagem explicativa caso uma chave antiga malformada falhe.\n- Inclui a remoção dos pop-ups promocionais (`Try ClinePass` / `Cline Desktop`) e todas as correções de loop guard da v3.0.82.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.84",
-  "published_at": "2026-12-06T17:33:18Z",
+  "tag_name": "hny-v3.0.85",
+  "name": "HNY CLI hny-v3.0.85",
+  "body": "Binário global do **HNY CLI v3.0.85** (Windows x64).\n\n### Novidades nesta versão\n- **12 novos temas no `/theme` (total de 26 temas):** `Monokai Pro`, `Rosé Pine`, `Kanagawa`, `Everforest Dark`, `Synthwave '84`, `Matrix Zero`, `Night Owl`, `Vesper`, `Ayu Mirage`, `Cobalt2`, `Catppuccin Latte` e `GitHub Light`, além de contador de posição no seletor.\n- Mantém todas as correções anteriores (proteção NVIDIA `nvapi-`, remoção dos pop-ups promocionais e loop guard v3.0.82).\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.85",
+  "published_at": "2026-12-06T17:41:21Z",
   "assets": [
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.84/hny-windows-x64.exe",
-      "size": 145454080,
-      "updated_at": "2026-12-06T17:33:18Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.85/hny-windows-x64.exe",
+      "size": 145461248,
+      "updated_at": "2026-12-06T17:41:21Z"
     },
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.84/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.85/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-06T17:33:18Z"
+      "updated_at": "2026-12-06T17:41:21Z"
     }
   ],
-  "version": "3.0.84"
+  "version": "3.0.85"
 }
