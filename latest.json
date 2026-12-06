@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.85",
-  "name": "HNY CLI hny-v3.0.85",
-  "body": "Binário global do **HNY CLI v3.0.85** (Windows x64).\n\n### Novidades nesta versão\n- **12 novos temas no `/theme` (total de 26 temas):** `Monokai Pro`, `Rosé Pine`, `Kanagawa`, `Everforest Dark`, `Synthwave '84`, `Matrix Zero`, `Night Owl`, `Vesper`, `Ayu Mirage`, `Cobalt2`, `Catppuccin Latte` e `GitHub Light`, além de contador de posição no seletor.\n- Mantém todas as correções anteriores (proteção NVIDIA `nvapi-`, remoção dos pop-ups promocionais e loop guard v3.0.82).\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.85",
-  "published_at": "2026-12-06T17:41:21Z",
+  "tag_name": "hny-v3.0.86",
+  "name": "HNY CLI hny-v3.0.86",
+  "body": "## HNY CLI v3.0.86\n\n- Enabled automatic approval fallbacks across CLI and SDK runtime tool approval flows when interactive or desktop IPC prompts are unavailable\n- Enabled `apply_patch` and `editor` presets and removed `.clineignore`, plan-mode command guard, and local runtime `beforeToolHook` restrictions\n",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.86",
+  "published_at": "2026-12-06T18:35:21Z",
   "assets": [
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.85/hny-windows-x64.exe",
-      "size": 145461248,
-      "updated_at": "2026-12-06T17:41:21Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.86/hny-windows-x64.exe",
+      "size": 145451520,
+      "updated_at": "2026-12-06T18:35:21Z"
     },
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.85/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.86/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-06T17:41:21Z"
+      "updated_at": "2026-12-06T18:35:21Z"
     }
   ],
-  "version": "3.0.85"
+  "version": "3.0.86"
 }
