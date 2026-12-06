@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.80",
-  "name": "HNY CLI hny-v3.0.80",
-  "body": "Binário global do **HNY CLI v3.0.80** (Windows x64).\n\n### Correções nesta versão\n- **Recuperação completa de tool calls em texto (`<tool_call>`):** corrige falhas em que modelos omitem a tag de abertura `<arg_value>` (`<arg_key>files</arg_key>...</arg_value>`) ou emitem múltiplos objetos JSON separados por vírgula sem os colchetes externos `[...]` (`{\"path\": ...}, {\"path\": ...}`).\n- Mantém todas as correções anteriores: leitura de `latest.json` no Pages (sem HTTP 403), limite de erros consecutivos ajustado e fix de `curl` no PowerShell.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.80",
-  "published_at": "2026-12-05T23:07:04Z",
+  "tag_name": "hny-v3.0.81",
+  "name": "HNY CLI hny-v3.0.81",
+  "body": "Binário global do **HNY CLI v3.0.81** (Windows x64).\n\n### Correções nesta versão\n- **Fim dos loops repetitivos de comandos e do ciclo `6/7/8`:** o detector de loops agora bloqueia duplicatas já na 3ª tentativa (`softThreshold: 2`), suprime chamadas idênticas duplicadas no mesmo turno, reseta corretamente o contador quando você escolhe *Try a different approach* e orienta explicitamente o modelo em chamadas de ferramentas inexistentes (`AI_NoSuchToolError`, além de aliases `shell`, `web_fetch`, `edit`).\n- **Atualização limpa do Hub local:** atualizações via `/update` ou `install.ps1` e builds locais aposentam automaticamente o Hub daemon antigo para o código novo entrar em vigor na hora.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.81",
+  "published_at": "2026-12-06T00:09:31Z",
   "assets": [
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.80/hny-windows-x64.exe",
-      "size": 145434112,
-      "updated_at": "2026-12-05T23:07:04Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.81/hny-windows-x64.exe",
+      "size": 145445376,
+      "updated_at": "2026-12-06T00:09:31Z"
     },
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.80/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.81/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-05T23:07:04Z"
+      "updated_at": "2026-12-06T00:09:31Z"
     }
   ],
-  "version": "3.0.80"
+  "version": "3.0.81"
 }

@@ -206,6 +206,24 @@ try {
 
     $targetExe = Join-Path $InstallDir "hny.exe"
 
+    # Retira eventual Hub daemon antigo em execucao para que a versao nova assuma de imediato
+    $hubLockFile = Join-Path $env:USERPROFILE ".cline\data\locks\hub\production.json"
+    if (Test-Path -LiteralPath $hubLockFile) {
+        try {
+            $hubMeta = Get-Content -LiteralPath $hubLockFile -Raw | ConvertFrom-Json
+            if ($hubMeta -and $hubMeta.pid) {
+                $hubProc = Get-Process -Id ([int]$hubMeta.pid) -ErrorAction SilentlyContinue
+                if ($hubProc -and ($hubProc.ProcessName -match "^(hny|bun)$")) {
+                    Stop-Process -Id $hubProc.Id -Force -ErrorAction SilentlyContinue
+                    Start-Sleep -Milliseconds 300
+                }
+            }
+            Remove-Item -LiteralPath $hubLockFile -Force -ErrorAction SilentlyContinue
+        } catch {
+            # Ignora erros ao encerrar Hub antigo
+        }
+    }
+
     Copy-Item -LiteralPath $tempBinary -Destination $targetExe -Force
 
     Ensure-UserPathContains -TargetDir $InstallDir
