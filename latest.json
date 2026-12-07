@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.88",
-  "name": "HNY CLI hny-v3.0.88",
-  "body": "Bin\u00e1rio global do **HNY CLI v3.0.88** (Windows x64).\n\n### Novidades nesta vers\u00e3o\n- **Novo provedor `Apinex` (`apinex`):** endpoint `https://api.apinex.bond/v1` integrado como provedor built-in Popular compat\u00edvel com OpenAI.\n- **Pronto para inserir a chave:** manifesto deduplicado com modelos padr\u00e3o (`free/claude-sonnet-4.6`, `free/gpt-6-luna`), Base URL pr\u00e9-preenchida e foco autom\u00e1tico no campo de API key (`sk-apx-...`), al\u00e9m de valida\u00e7\u00e3o em `/provider` para evitar colagem acidental da URL no campo da chave.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.88",
-  "published_at": "2026-12-07T01:56:05Z",
+  "tag_name": "hny-v3.0.89",
+  "name": "HNY CLI hny-v3.0.89",
+  "body": "Bin\u00e1rio global do **HNY CLI v3.0.89** (Windows x64).\n\n### Novidades nesta vers\u00e3o\n- **Cofre local AES-256-GCM:** API keys, tokens OAuth, headers (`providers.json`) e colunas sens\u00edveis de sess\u00e3o (`sessions.db`) agora s\u00e3o criptografados em repouso com chave de 256 bits (`privacy.key`) e op\u00e7\u00e3o de passphrase extra (`scrypt`).\n- **Telemetria & Identidade Zero-Exposure:** desativa PostHog/OTLP por padr\u00e3o, substitui `node-machine-id` por identificadores an\u00f4nimos HMAC-SHA256 ef\u00eameros e mascara IPs (IPv4/IPv6), coordenadas, caminhos locais (`C:\\Users\\...`), e-mails e tokens antes de qualquer sa\u00edda.\n- **Blindagem de Rede & Proxy/Tor (`socks5h://`):** sanitiza headers HTTP (`X-Forwarded-For`, `Forwarded`, `Accept-Language`, `Referer`, `User-Agent`) e roteia requisi\u00e7\u00f5es via `socks5h://` (resolu\u00e7\u00e3o DNS remota sem vazamento local) ou proxy HTTPS com modo **fail-closed** configur\u00e1vel em `/privacy` ou `hny privacy`.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.89",
+  "published_at": "2026-12-07T16:02:43Z",
   "assets": [
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.88/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.89/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-07T01:56:35Z"
+      "updated_at": "2026-12-07T16:03:11Z"
     },
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.88/hny-windows-x64.exe",
-      "size": 144814592,
-      "updated_at": "2026-12-07T01:56:34Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.89/hny-windows-x64.exe",
+      "size": 145584640,
+      "updated_at": "2026-12-07T16:03:10Z"
     }
   ],
-  "version": "3.0.88"
+  "version": "3.0.89"
 }
