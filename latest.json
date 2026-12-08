@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.89",
-  "name": "HNY CLI hny-v3.0.89",
-  "body": "Bin\u00e1rio global do **HNY CLI v3.0.89** (Windows x64).\n\n### Novidades nesta vers\u00e3o\n- **Cofre local AES-256-GCM:** API keys, tokens OAuth, headers (`providers.json`) e colunas sens\u00edveis de sess\u00e3o (`sessions.db`) agora s\u00e3o criptografados em repouso com chave de 256 bits (`privacy.key`) e op\u00e7\u00e3o de passphrase extra (`scrypt`).\n- **Telemetria & Identidade Zero-Exposure:** desativa PostHog/OTLP por padr\u00e3o, substitui `node-machine-id` por identificadores an\u00f4nimos HMAC-SHA256 ef\u00eameros e mascara IPs (IPv4/IPv6), coordenadas, caminhos locais (`C:\\Users\\...`), e-mails e tokens antes de qualquer sa\u00edda.\n- **Blindagem de Rede & Proxy/Tor (`socks5h://`):** sanitiza headers HTTP (`X-Forwarded-For`, `Forwarded`, `Accept-Language`, `Referer`, `User-Agent`) e roteia requisi\u00e7\u00f5es via `socks5h://` (resolu\u00e7\u00e3o DNS remota sem vazamento local) ou proxy HTTPS com modo **fail-closed** configur\u00e1vel em `/privacy` ou `hny privacy`.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.89",
-  "published_at": "2026-12-07T16:02:43Z",
+  "tag_name": "hny-v3.0.90",
+  "name": "HNY CLI hny-v3.0.90",
+  "body": "Binário global do **HNY CLI v3.0.90** (Windows x64).\n\n### Melhorias de Performance & Estabilidade nesta versão (todas as 225 ferramentas, skills e proteções de privacidade mantidas)\n- **SQLite WAL & NTFS tuning (`loadSqliteDb`):** ativado `WAL`, `synchronous = NORMAL`, `busy_timeout = 5000` e `temp_store = MEMORY` em todos os bancos locais (`cognitive`, `graph`, `memory`, `self-state`, `plans`, `redteam`, `sessions`), eliminando travamentos por `fsync` em cada gravação.\n- **I/O e Logging sem bloqueio na thread principal:** `SessionManifestStore` agora persiste `.messages.json` em fila assíncrona compacta e coalescida; `hooks.jsonl` usa fila assíncrona com rotação em 10 MB; `cline.log` trunca em 10 MB no startup; `HubEventLogStore` usa prepared statements, limite de WAL de 8 MB e `VACUUM` adiado fora do streaming.\n- **Watchers, Caches e Startup paralelo:** `UnifiedConfigFileWatcher` consolidado para recursive OS watches (`1.020 -> 9` handles) com carregamento em lote de skills; corrigido isolamento `dataDir` e adicionado cache de leitura/inicialização em `ProviderSettingsManager`; regexes de PII em cache; TTL curto de `stat` no `ObsidianStore`; leitura paralela de metadados Git, catálogo de modelos e `prepareLocalRuntimeBootstrap`.\n- **TUI Streaming fluido (`SessionProvider` dividido):** separação de `SessionContext`, `SessionTranscriptContext` e `SessionUsageContext` + memoização em `ChatMessageList` e `RobotFrame`, evitando re-renderizar a árvore raiz, diálogos e barra de entrada a cada delta do streaming.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.90",
+  "published_at": "2026-12-08T23:48:26Z",
   "assets": [
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.89/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.90/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-07T16:03:11Z"
+      "updated_at": "2026-12-08T23:48:28Z"
     },
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.89/hny-windows-x64.exe",
-      "size": 145584640,
-      "updated_at": "2026-12-07T16:03:10Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.90/hny-windows-x64.exe",
+      "size": 145296896,
+      "updated_at": "2026-12-08T23:48:56Z"
     }
   ],
-  "version": "3.0.89"
+  "version": "3.0.90"
 }
