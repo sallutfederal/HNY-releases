@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.90",
-  "name": "HNY CLI hny-v3.0.90",
-  "body": "Binário global do **HNY CLI v3.0.90** (Windows x64).\n\n### Melhorias de Performance & Estabilidade nesta versão (todas as 225 ferramentas, skills e proteções de privacidade mantidas)\n- **SQLite WAL & NTFS tuning (`loadSqliteDb`):** ativado `WAL`, `synchronous = NORMAL`, `busy_timeout = 5000` e `temp_store = MEMORY` em todos os bancos locais (`cognitive`, `graph`, `memory`, `self-state`, `plans`, `redteam`, `sessions`), eliminando travamentos por `fsync` em cada gravação.\n- **I/O e Logging sem bloqueio na thread principal:** `SessionManifestStore` agora persiste `.messages.json` em fila assíncrona compacta e coalescida; `hooks.jsonl` usa fila assíncrona com rotação em 10 MB; `cline.log` trunca em 10 MB no startup; `HubEventLogStore` usa prepared statements, limite de WAL de 8 MB e `VACUUM` adiado fora do streaming.\n- **Watchers, Caches e Startup paralelo:** `UnifiedConfigFileWatcher` consolidado para recursive OS watches (`1.020 -> 9` handles) com carregamento em lote de skills; corrigido isolamento `dataDir` e adicionado cache de leitura/inicialização em `ProviderSettingsManager`; regexes de PII em cache; TTL curto de `stat` no `ObsidianStore`; leitura paralela de metadados Git, catálogo de modelos e `prepareLocalRuntimeBootstrap`.\n- **TUI Streaming fluido (`SessionProvider` dividido):** separação de `SessionContext`, `SessionTranscriptContext` e `SessionUsageContext` + memoização em `ChatMessageList` e `RobotFrame`, evitando re-renderizar a árvore raiz, diálogos e barra de entrada a cada delta do streaming.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.90",
-  "published_at": "2026-12-08T23:48:26Z",
+  "tag_name": "hny-v3.0.91",
+  "name": "HNY CLI hny-v3.0.91",
+  "body": "Binário global do **HNY CLI v3.0.91** (Windows x64).\n\n### Correções de Loop Guard & Execução Contínua nesta versão\n- **Fim do deadlock infinito no `Loop guard` (`SessionRuntimeOrchestrator`):** bloqueios de `loop_guard` entre turnos agora avançam por turno e, quando o modelo insiste na mesma chamada bloqueada, acionam uma recuperação limpa com turno final sem ferramentas (`tools: []` + `[SYSTEM] Loop recovery:`), consolidando a resposta final ao usuário sem entrar em loop infinito nem abortar a sessão.\n- **Limites menos agressivos & avisos claros (`CLI_DEFAULT_LOOP_DETECTION` & `tool-errors.ts`):** `softThreshold` ajustado de `2` para `3` (`hardThreshold: 6`) evitando bloqueios prematuros em retries legítimos, e avisos `Loop guard:` exibidos como warning discreto em vez de `Error:` em vermelho.\n- **Guarda de conclusão sem falsos positivos (`createPrematureStopGuard`):** relatórios finais completos (`> 400` caracteres com marcador de conclusão) e sessões após intervenção de `Loop guard` não são mais rejeitados com `\"Você interrompeu a execução no meio\"`, e avisos de orientação (`appendTrackerGuidanceNotice`) agora carregam metadados de sistema (`userRunSpan: 0`).\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.91",
+  "published_at": "2026-12-09T02:03:31Z",
   "assets": [
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.90/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.91/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-08T23:48:28Z"
+      "updated_at": "2026-12-09T02:03:32Z"
     },
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.90/hny-windows-x64.exe",
-      "size": 145296896,
-      "updated_at": "2026-12-08T23:48:56Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.91/hny-windows-x64.exe",
+      "size": 145304576,
+      "updated_at": "2026-12-09T02:04:04Z"
     }
   ],
-  "version": "3.0.90"
+  "version": "3.0.91"
 }
