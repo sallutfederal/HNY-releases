@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.92",
-  "name": "HNY CLI hny-v3.0.92",
-  "body": "Binário global do **HNY CLI v3.0.92** (Windows x64).\n\n### Novidades nesta versão\n- **Modo irrestrito & sem bloqueios desnecessários (`SDK`, `CLI` e `VS Code`):** removidos bloqueios residuais em `command-guard.ts`, `McpHub.ts`, `approval.ts`, `content-limits.ts`, `model-filters.ts`, `model-info.ts` e `live-provider-models.ts`, expandidos prompts de execução (`cline.ts`, `yolo.ts`, `interceptor.ts`) e ajustado `session-runtime-orchestrator.ts` (preservando a proteção contra loop infinito da `v3.0.91`).\n- **Módulo `redteam/evasion` & GitHub Workflows:** incluídos os arquivos de `apps/cli/src/redteam/evasion/` (com exportação limpa sem conflito de `EngagementState` em `redteam/index.ts`) e `.github/workflows/`.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.92",
-  "published_at": "2026-12-12T18:54:53Z",
+  "tag_name": "hny-v3.0.93",
+  "name": "HNY CLI hny-v3.0.93",
+  "body": "Binário global do **HNY CLI v3.0.93** (Windows x64).\n\n### Correção crítica de inicialização\n- **Fix de crash na inicialização do CLI (`hny`):** alterado o carregamento de `apps/cli/src/redteam/index.ts` para carga sob demanda (`loadEvasionModule()`), eliminando o erro fatal `this.initializeMCPPoisonTemplates is not a function` e o spam `[INFO] Adapter registered` ao iniciar o CLI.\n- Inclui todas as alterações da `v3.0.92` e proteções contra loop infinito da `v3.0.91`.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.93",
+  "published_at": "2026-12-12T19:03:36Z",
   "assets": [
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.92/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.93/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-12T18:54:54Z"
+      "updated_at": "2026-12-12T19:03:37Z"
     },
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.92/hny-windows-x64.exe",
-      "size": 145740288,
-      "updated_at": "2026-12-12T18:55:22Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.93/hny-windows-x64.exe",
+      "size": 145610752,
+      "updated_at": "2026-12-12T19:04:06Z"
     }
   ],
-  "version": "3.0.92"
+  "version": "3.0.93"
 }
