@@ -1,22 +1,22 @@
 {
-  "tag_name": "hny-v3.0.91",
-  "name": "HNY CLI hny-v3.0.91",
-  "body": "Binário global do **HNY CLI v3.0.91** (Windows x64).\n\n### Correções de Loop Guard & Execução Contínua nesta versão\n- **Fim do deadlock infinito no `Loop guard` (`SessionRuntimeOrchestrator`):** bloqueios de `loop_guard` entre turnos agora avançam por turno e, quando o modelo insiste na mesma chamada bloqueada, acionam uma recuperação limpa com turno final sem ferramentas (`tools: []` + `[SYSTEM] Loop recovery:`), consolidando a resposta final ao usuário sem entrar em loop infinito nem abortar a sessão.\n- **Limites menos agressivos & avisos claros (`CLI_DEFAULT_LOOP_DETECTION` & `tool-errors.ts`):** `softThreshold` ajustado de `2` para `3` (`hardThreshold: 6`) evitando bloqueios prematuros em retries legítimos, e avisos `Loop guard:` exibidos como warning discreto em vez de `Error:` em vermelho.\n- **Guarda de conclusão sem falsos positivos (`createPrematureStopGuard`):** relatórios finais completos (`> 400` caracteres com marcador de conclusão) e sessões após intervenção de `Loop guard` não são mais rejeitados com `\"Você interrompeu a execução no meio\"`, e avisos de orientação (`appendTrackerGuidanceNotice`) agora carregam metadados de sistema (`userRunSpan: 0`).\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
-  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.91",
-  "published_at": "2026-12-09T02:03:31Z",
+  "tag_name": "hny-v3.0.92",
+  "name": "HNY CLI hny-v3.0.92",
+  "body": "Binário global do **HNY CLI v3.0.92** (Windows x64).\n\n### Novidades nesta versão\n- **Modo irrestrito & sem bloqueios desnecessários (`SDK`, `CLI` e `VS Code`):** removidos bloqueios residuais em `command-guard.ts`, `McpHub.ts`, `approval.ts`, `content-limits.ts`, `model-filters.ts`, `model-info.ts` e `live-provider-models.ts`, expandidos prompts de execução (`cline.ts`, `yolo.ts`, `interceptor.ts`) e ajustado `session-runtime-orchestrator.ts` (preservando a proteção contra loop infinito da `v3.0.91`).\n- **Módulo `redteam/evasion` & GitHub Workflows:** incluídos os arquivos de `apps/cli/src/redteam/evasion/` (com exportação limpa sem conflito de `EngagementState` em `redteam/index.ts`) e `.github/workflows/`.\n\n### Instalar / Atualizar no Windows (PowerShell)\n```powershell\nirm https://sallutfederal.github.io/HNY-releases/install.ps1 | iex\n```",
+  "html_url": "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.0.92",
+  "published_at": "2026-12-12T18:54:53Z",
   "assets": [
     {
       "name": "checksums.txt",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.91/checksums.txt",
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.92/checksums.txt",
       "size": 86,
-      "updated_at": "2026-12-09T02:03:32Z"
+      "updated_at": "2026-12-12T18:54:54Z"
     },
     {
       "name": "hny-windows-x64.exe",
-      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.91/hny-windows-x64.exe",
-      "size": 145304576,
-      "updated_at": "2026-12-09T02:04:04Z"
+      "browser_download_url": "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.0.92/hny-windows-x64.exe",
+      "size": 145740288,
+      "updated_at": "2026-12-12T18:55:22Z"
     }
   ],
-  "version": "3.0.91"
+  "version": "3.0.92"
 }
