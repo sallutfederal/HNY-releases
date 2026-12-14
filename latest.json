@@ -1,19 +1,19 @@
 ﻿{
     "body":  "HNY CLI v3.1.2 - Context \u0026 Memory Improvements. Compaction preserva estilo/decisoes, skills Obsidian e rate-limit.",
     "name":  "HNY CLI hny-v3.1.2",
-    "published_at":  "2026-12-14T22:51:27Z",
+    "published_at":  "2026-12-14T23:26:39Z",
     "assets":  [
                    {
                        "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.2/checksums.txt",
                        "name":  "checksums.txt",
                        "size":  86,
-                       "updated_at":  "2026-12-14T22:51:27Z"
+                       "updated_at":  "2026-12-14T23:26:39Z"
                    },
                    {
                        "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.2/hny-windows-x64.exe",
                        "name":  "hny-windows-x64.exe",
-                       "size":  145138176,
-                       "updated_at":  "2026-12-14T22:51:27Z"
+                       "size":  145139712,
+                       "updated_at":  "2026-12-14T23:26:39Z"
                    }
                ],
     "tag_name":  "hny-v3.1.2",
