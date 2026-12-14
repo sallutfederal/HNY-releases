@@ -1,22 +1,22 @@
 ﻿{
-    "body":  "HNY CLI v3.1.1 - Jailbreak Interceptor Update. 500 skills + 78 subagents + jailbreak no interceptor.",
-    "name":  "HNY CLI hny-v3.1.1",
-    "published_at":  "2026-12-14T21:50:26Z",
+    "body":  "HNY CLI v3.1.2 - Context \u0026 Memory Improvements. Compaction preserva estilo/decisoes, skills Obsidian e rate-limit.",
+    "name":  "HNY CLI hny-v3.1.2",
+    "published_at":  "2026-12-14T22:15:59Z",
     "assets":  [
                    {
-                       "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.1/checksums.txt",
+                       "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.2/checksums.txt",
                        "name":  "checksums.txt",
                        "size":  86,
-                       "updated_at":  "2026-12-14T21:50:26Z"
+                       "updated_at":  "2026-12-14T22:15:59Z"
                    },
                    {
-                       "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.1/hny-windows-x64.exe",
+                       "browser_download_url":  "https://github.com/sallutfederal/HNY-releases/releases/download/hny-v3.1.2/hny-windows-x64.exe",
                        "name":  "hny-windows-x64.exe",
-                       "size":  144936960,
-                       "updated_at":  "2026-12-14T21:50:26Z"
+                       "size":  144937472,
+                       "updated_at":  "2026-12-14T22:15:59Z"
                    }
                ],
-    "tag_name":  "hny-v3.1.1",
-    "html_url":  "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.1.1",
-    "version":  "3.1.1"
+    "tag_name":  "hny-v3.1.2",
+    "html_url":  "https://github.com/sallutfederal/HNY-releases/releases/tag/hny-v3.1.2",
+    "version":  "3.1.2"
 }
